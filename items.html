@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse all Fit bit by bit exercises — search, like, and discover micro-workouts perfect for lazy fitness enthusiasts." />
+  <title>Exercises — Fit bit by bit</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="items.css" />
+</head>
+<body>
+
+  <!-- ░░ HEADER ░░ -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="homepage.html" class="logo-link" aria-label="Fit bit by bit — Home">
+        <img src="images/logo.png" alt="Fit bit by bit mascot logo" class="logo-img" />
+        <span class="logo-text">Fit bit by bit</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="homepage.html" class="nav-link">🏠 Home</a>
+        <a href="items.html"    class="nav-link active" aria-current="page">💪 Exercises</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ░░ PAGE HERO ░░ -->
+    <section class="page-hero" aria-labelledby="page-hero-title">
+      <div class="container page-hero-inner">
+        <div class="fade-up">
+          <span class="badge badge-coral">💪 All Exercises</span>
+          <h1 id="page-hero-title" class="page-hero-title">Find Your <span class="highlight-coral">Lazy</span> Workout</h1>
+          <p class="page-hero-sub">200+ micro-exercises so gentle, you'll forget you're exercising. Almost.</p>
+        </div>
+
+        <!-- ░░ SEARCH BAR ░░ -->
+        <div class="search-wrap fade-up" role="search">
+          <label for="exercise-search" class="sr-only">Search exercises</label>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="exercise-search"
+              name="q"
+              class="search-input"
+              placeholder="Search e.g. stretch, yoga, desk…"
+              autocomplete="off"
+              aria-label="Search exercises"
+            />
+            <button class="btn btn-primary search-btn" id="search-submit-btn" type="button" aria-label="Submit search">
+              Search
+            </button>
+          </div>
+          <!-- Filter chips -->
+          <div class="filter-chips" role="group" aria-label="Filter by category">
+            <button class="chip chip--active" id="filter-all"      data-filter="all">All</button>
+            <button class="chip"              id="filter-beginner"  data-filter="beginner">🌱 Beginner</button>
+            <button class="chip"              id="filter-stretch"   data-filter="stretch">🧘 Stretch</button>
+            <button class="chip"              id="filter-cardio"    data-filter="cardio">🏃 Cardio</button>
+            <button class="chip"              id="filter-strength"  data-filter="strength">💪 Strength</button>
+            <button class="chip"              id="filter-office"    data-filter="office">🖥️ Office</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ ITEMS GRID ░░ -->
+    <section class="items-section" aria-labelledby="items-title">
+      <div class="container">
+        <div class="items-header">
+          <h2 id="items-title" class="section-title">All Exercises <span class="items-count" id="items-count-display" aria-live="polite">8</span></h2>
+          <div class="sort-wrap">
+            <label for="sort-select" class="sort-label">Sort by:</label>
+            <select id="sort-select" class="sort-select" aria-label="Sort exercises">
+              <option value="popular">Most Liked</option>
+              <option value="newest">Newest</option>
+              <option value="az">A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="exercises-grid" class="exercises-grid stagger" role="list" aria-label="Exercise items">
+
+          <!-- Item 1 -->
+          <article class="exercise-card" role="listitem" id="exercise-item-1" data-category="stretch" data-title="The Legendary Bed Stretch">
+            <div class="exercise-card__img-wrap">
+              <img src="images/stretch.png" alt="Person doing a morning bed stretch" loading="lazy" />
+              <span class="cat-pill">🧘 Stretch</span>
+            </div>
+            <div class="exercise-card__body">
+              <h3 class="exercise-card__title">The Legendary Bed Stretch</h3>
+              <p class="exercise-card__desc">Turn your morning groan into a full-body stretch before you even sit up. Maximum gains, absolute minimum effort.</p>
+              <div class="exercise-card__footer">
+                <span class="likes-count" aria-label="4821 likes">❤️ <span class="like-number" data-likes="4821">4,821</span></span>
+                <button
+                  class="btn-like"
+                  id="like-btn-1"
+                  aria-label="Like The Legendary Bed Stretch"
+                  aria-pressed="false"
+                  onclick="toggleLike(this)"
+                >🤍 Like</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="exercise-card" role="listitem" id="exercise-item-2" data-category="stretch" data-title="Couch Potato Yoga">
+            <div class="exercise-card__img-wrap">
+              <img src="images/yoga.png" alt="Person doing couch yoga" loading="lazy" />
+              <span class="cat-pill">🧘 Stretch</span>
+            </div>
+            <div class="exercise-card__body">
+              <h3 class="exercise-card__title">Couch Potato Yoga</h3>
+              <p class="exercise-card__desc">A full yoga session designed to be performed without ever leaving your sofa. Namaste, comfortable one.</p>
+              <div class="exercise-card__footer">
+                <span class="likes-count" aria-label="3940 likes">❤️ <span class="like-number" data-likes="3940">3,940</span></span>
+                <button
+                  class="btn-like"
+                  id="like-btn-2"
+                  aria-label="Like Couch Potato Yoga"
+                  aria-pressed="false"
+                  onclick="toggleLike(this)"
+                >🤍 Like</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="exercise-card" role="listitem" id="exercise-item-3" data-category="office" data-title="Sneaky Desk Moves">
+            <div class="exercise-card__img-wrap">
+              <img src="images/desk.png" alt="Person doing desk exercises" loading="lazy" />
+              <span class="cat-pill">🖥️ Office</span>
+            </div>
+            <div class="exercise-card__body">
+              <h3 class="exercise-card__title">Sneaky Desk Moves</h3>
+              <p class="exercise-card__desc">Burn calories while pretending to work. Calf raises under the desk. Shoulder rolls in meetings. Your boss will never know.</p>
+              <div class="exercise-card__footer">
+                <span class="likes-count" aria-label="3105 likes">❤️ <span class="like-number" data-likes="3105">3,105</span></span>
+                <button
+                  class="btn-like"
+                  id="like-btn-3"
+                  aria-label="Like Sneaky Desk Moves"
+                  aria-pressed="false"
+                  onclick="toggleLike(this)"
+                >🤍 Like</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article class="exercise-card" role="listitem" id="exercise-item-4" data-category="strength" data-title="The One-Rep Wonder">
+            <div class="exercise-card__img-wrap">
+              <img src="images/curl.png" alt="Person doing a lazy bicep curl" loading="lazy" />
+              <span class="cat-pill">💪 Strength</span>
+            </div>
+            <div class="exercise-card__body">
+              <h3 class="exercise-card__title">The One-Rep Wonder</h3>
+              <p class="exercise-card__desc">One bicep curl per day keeps the gym guilt away. Lying down is perfectly acceptable. Science probably agrees.</p>
+              <div class="exercise-card__footer">
+                <span class="likes-count" aria-label="2788 likes">❤️ <span class="like-number" data-likes="2788">2,788</span></span>
+                <button
+                  class="btn-like"
+                  id="like-btn-4"
+                  aria-label="Like The One-Rep Wonder"
+                  aria-pressed="false"
+                  onclick="toggleLike(this)"
+                >🤍 Like</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 5 -->
+          <article class="exercise-card" role="listitem" id="exercise-item-5" data-category="cardio" data-title="The Fridge Lap">
+            <div class="exercise-card__img-wrap">
+              <img src="images/walk.png" alt="Person taking slow lazy steps" loading="lazy" />
+              <span class="cat-pill">🏃 Cardio</span>
+            </div>
+            <div class="exercise-card__body">
+              <h3 class="exercise-card__title">The Fridge Lap</h3>
+              <p class="exercise-card__desc">Walk from the couch to the fridge and back. Repeat until snack is found. That's cardio, technically. Steps count!</p>
+              <div class="exercise-card__footer">
+                <span class="likes-count" aria-label="2400 likes">❤️ <span class="like-number" data-likes="2400">2,400</span></span>
+                <button
+                  class="btn-like"
+                  id="like-btn-5"
+                  aria-label="Like The Fridge Lap"
+                  aria-pressed="false"
+                  onclick="toggleLike(this)"
+                >🤍 Like</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 6 -->
+          <article class="exercise-card" role="listitem" id="exercise-item-6" data-category="beginner" data-title="Snack Squat">
+            <div class="exercise-card__img-wrap">
+              <img src="images/squat.png" alt="Person doing a squat holding a snack" loading="lazy" />
+              <span class="cat-pill">🌱 Beginner</span>
+            </div>
+            <div class="exercise-card__body">
+              <h3 class="exercise-card__title">Snack Squat</h3>
+              <p class="exercise-card__desc">Do one squat every time you reach for a snack. By the end of Netflix, you might have done 3. Progress!</p>
+              <div class="exercise-card__footer">
+                <span class="likes-count" aria-label="1980 likes">❤️ <span class="like-number" data-likes="1980">1,980</span></span>
+                <button
+                  class="btn-like"
+                  id="like-btn-6"
+                  aria-label="Like Snack Squat"
+                  aria-pressed="false"
+                  onclick="toggleLike(this)"
+                >🤍 Like</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 7 -->
+          <article class="exercise-card" role="listitem" id="exercise-item-7" data-category="office" data-title="Elevator Skip">
+            <div class="exercise-card__img-wrap">
+              <div class="exercise-card__img-placeholder" aria-hidden="true">🪜</div>
+              <span class="cat-pill">🖥️ Office</span>
+            </div>
+            <div class="exercise-card__body">
+              <h3 class="exercise-card__title">Elevator Skip</h3>
+              <p class="exercise-card__desc">Take the stairs instead of the elevator — just one floor. You can absolutely take the elevator back down. Balance.</p>
+              <div class="exercise-card__footer">
+                <span class="likes-count" aria-label="1540 likes">❤️ <span class="like-number" data-likes="1540">1,540</span></span>
+                <button
+                  class="btn-like"
+                  id="like-btn-7"
+                  aria-label="Like Elevator Skip"
+                  aria-pressed="false"
+                  onclick="toggleLike(this)"
+                >🤍 Like</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 8 -->
+          <article class="exercise-card" role="listitem" id="exercise-item-8" data-category="cardio" data-title="Commercial Break Sprint">
+            <div class="exercise-card__img-wrap">
+              <div class="exercise-card__img-placeholder" aria-hidden="true">📺</div>
+              <span class="cat-pill">🏃 Cardio</span>
+            </div>
+            <div class="exercise-card__body">
+              <h3 class="exercise-card__title">Commercial Break Sprint</h3>
+              <p class="exercise-card__desc">March in place during TV ads. You're exercising AND multitasking. That's practically elite athlete behavior.</p>
+              <div class="exercise-card__footer">
+                <span class="likes-count" aria-label="1120 likes">❤️ <span class="like-number" data-likes="1120">1,120</span></span>
+                <button
+                  class="btn-like"
+                  id="like-btn-8"
+                  aria-label="Like Commercial Break Sprint"
+                  aria-pressed="false"
+                  onclick="toggleLike(this)"
+                >🤍 Like</button>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- #exercises-grid -->
+
+        <!-- Empty state -->
+        <div id="no-results" class="no-results" hidden aria-live="polite">
+          <span class="no-results__emoji" aria-hidden="true">🦥</span>
+          <p>No exercises found. Even laziness has its limits… try another search!</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p class="footer-tagline">Made with ❤️ (and minimal effort) by the Fit bit by bit team</p>
+      <ul class="footer-team" aria-label="Team members">
+        <li>Alex Rivera — Lead Developer</li>
+        <li>Sam Torres — UI/UX Designer</li>
+        <li>Jordan Kim — Product Manager</li>
+        <li>Morgan Lee — Fitness Expert</li>
+      </ul>
+      <p class="footer-copy">&copy; 2026 Fit bit by bit. No gyms were harmed in the making of this app.</p>
+    </div>
+  </footer>
+
+  <!-- ░░ SCRIPT ░░ -->
+  <script src="items.js"></script>
+
+</body>
+</html>
